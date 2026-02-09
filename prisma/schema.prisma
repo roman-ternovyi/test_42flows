@@ -1,0 +1,53 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-arm64-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Request {
+  id        BigInt   @id @default(autoincrement())
+  createdAt DateTime @default(now()) @map("created_at")
+
+  inputText  String @map("input_text")
+  textLength Int    @map("text_length") @db.SmallInt
+
+  chartType  String? @map("chart_type") @db.VarChar(20)
+  chartTitle String? @map("chart_title")
+
+  success       Boolean
+  echartsConfig Json?   @map("echarts_config")
+  errorMessage  String? @map("error_message")
+
+  processingTimeMs Int? @map("processing_time_ms")
+
+  // Relations
+  steps ProcessingStep[]
+
+  @@index([createdAt])
+  @@index([chartType])
+  @@index([success])
+  @@map("requests")
+}
+
+model ProcessingStep {
+  id           BigInt   @id @default(autoincrement())
+  requestId    BigInt   @map("request_id")
+  stepType     String   @map("step_type") @db.VarChar(30)
+  startedAt    DateTime @map("started_at")
+  completedAt  DateTime @map("completed_at")
+  durationMs   Int      @map("duration_ms")
+  success      Boolean
+  output       Json?
+  errorMessage String?  @map("error_message")
+
+  // Relations
+  request Request @relation(fields: [requestId], references: [id], onDelete: Cascade)
+
+  @@index([requestId])
+  @@index([stepType])
+  @@map("processing_steps")
+}

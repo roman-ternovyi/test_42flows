@@ -1,0 +1,46 @@
+{
+  "name": "echarts-llm-api",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Node.js API for generating ECharts configurations via local LLM",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "db:migrate": "prisma migrate dev",
+    "db:studio": "prisma studio",
+    "test": "tsx tests/run-tests.ts",
+    "format": "prettier --write \"src/**/*.{ts,js,json}\" \"tests/**/*.{ts,js,json}\""
+  },
+  "keywords": [
+    "echarts",
+    "llm",
+    "transformers",
+    "onnx"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@huggingface/transformers": "^3.8.1",
+    "@prisma/adapter-pg": "7.0.1",
+    "@prisma/client": "6.18.0",
+    "express": "^5.0.1",
+    "jsonrepair": "^3.13.2",
+    "pg": "^8.18.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.13.1",
+    "@types/pg": "^8.16.0",
+    "prettier": "^3.8.1",
+    "prisma": "6.18.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

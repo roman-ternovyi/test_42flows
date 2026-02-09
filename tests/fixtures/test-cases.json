@@ -1,0 +1,197 @@
+[
+  {
+    "id": 1,
+    "input": "Продажі за місяцями:\nСічень: 120\nЛютий: 150\nБерезень: 180",
+    "expectedChartType": "bar",
+    "expectedLabels": [
+      "Січень",
+      "Лютий",
+      "Березень"
+    ],
+    "expectedValues": [
+      120,
+      150,
+      180
+    ],
+    "expectedSeriesCount": 1
+  },
+  {
+    "id": 2,
+    "input": "Січень 120, Лютий 150, Березень 180",
+    "expectedChartType": "bar",
+    "expectedLabels": [
+      "Січень",
+      "Лютий",
+      "Березень"
+    ],
+    "expectedValues": [
+      120,
+      150,
+      180
+    ],
+    "expectedSeriesCount": 1
+  },
+  {
+    "id": 3,
+    "input": "Температура протягом тижня: Понеділок 15°C, Вівторок 18°C, Середа 20°C, Четвер 22°C, П'ятниця 19°C",
+    "expectedChartType": "line",
+    "expectedLabels": [
+      "Понеділок",
+      "Вівторок",
+      "Середа",
+      "Четвер",
+      "П'ятниця"
+    ],
+    "expectedValues": [
+      15,
+      18,
+      20,
+      22,
+      19
+    ],
+    "expectedSeriesCount": 1
+  },
+  {
+    "id": 4,
+    "input": "Доходи по категоріях:\nПродукти 40%\nТранспорт 25%\nРозваги 20%\nІнше 15%",
+    "expectedChartType": "pie",
+    "expectedLabels": [
+      "Продукти",
+      "Транспорт",
+      "Розваги",
+      "Інше"
+    ],
+    "expectedValues": [
+      40,
+      25,
+      20,
+      15
+    ],
+    "expectedSeriesCount": 4
+  },
+  {
+    "id": 5,
+    "input": "Розподіл бюджету: Житло 5000, Їжа 3000, Транспорт 2000, Розваги 1000",
+    "expectedChartType": "pie",
+    "expectedLabels": [
+      "Житло",
+      "Їжа",
+      "Транспорт",
+      "Розваги"
+    ],
+    "expectedValues": [
+      5000,
+      3000,
+      2000,
+      1000
+    ],
+    "expectedSeriesCount": 1
+  },
+  {
+    "id": 6,
+    "input": "Продажі по регіонах:\nКиїв - Чоловіки: 150, Жінки: 180\nЛьвів - Чоловіки: 120, Жінки: 140\nОдеса - Чоловіки: 100, Жінки: 110",
+    "expectedChartType": "bar-grouped",
+    "expectedLabels": [
+      "Київ",
+      "Львів",
+      "Одеса"
+    ],
+    "expectedSeriesCount": 2,
+    "expectedSeriesNames": [
+      "Чоловіки",
+      "Жінки"
+    ],
+    "expectedSeries": [
+      {
+        "name": "Чоловіки",
+        "values": [
+          150,
+          120,
+          100
+        ]
+      },
+      {
+        "name": "Жінки",
+        "values": [
+          180,
+          140,
+          110
+        ]
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "input": "Етапи продажу: Заявки 1000, Кваліфікація 600, Пропозиція 400, Переговори 200, Закриття 100",
+    "expectedChartType": "funnel",
+    "expectedLabels": [
+      "Заявки",
+      "Кваліфікація",
+      "Пропозиція",
+      "Переговори",
+      "Закриття"
+    ],
+    "expectedValues": [
+      1000,
+      600,
+      400,
+      200,
+      100
+    ],
+    "expectedSeriesCount": 1
+  },
+  {
+    "id": 8,
+    "input": "Воронка конверсії: Відвідувачі 10000, Реєстрації 2000, Покупки 500, Повторні покупки 100",
+    "expectedChartType": "funnel",
+    "expectedLabels": [
+      "Відвідувачі",
+      "Реєстрації",
+      "Покупки",
+      "Повторні покупки"
+    ],
+    "expectedValues": [
+      10000,
+      2000,
+      500,
+      100
+    ],
+    "expectedSeriesCount": 1
+  },
+  {
+    "id": 9,
+    "input": "Витрати компанії за квартали:\nQ1: 50000\nQ2: 60000\nQ3: 55000\nQ4: 70000",
+    "expectedChartType": "line",
+    "expectedLabels": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4"
+    ],
+    "expectedValues": [
+      50000,
+      60000,
+      55000,
+      70000
+    ],
+    "expectedSeriesCount": 1
+  },
+  {
+    "id": 10,
+    "input": "Продуктивність відділів: Маркетинг 85%, Продажі 90%, Підтримка 75%, Розробка 95%",
+    "expectedChartType": "bar",
+    "expectedLabels": [
+      "Маркетинг",
+      "Продажі",
+      "Підтримка",
+      "Розробка"
+    ],
+    "expectedValues": [
+      85,
+      90,
+      75,
+      95
+    ],
+    "expectedSeriesCount": 1
+  }
+]
